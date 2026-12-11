@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Micro-Jardim 3D — Exploração Multiplayer</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="menu-overlay" class="overlay">
+      <div class="menu-card">
+        <h1>Micro-Jardim 3D</h1>
+        <p class="subtitle">Explore um jardim colossal em escala de inseto com outros jogadores.</p>
+
+        <form id="join-form">
+          <label for="player-name">Seu nome (aparece acima da cabeça)</label>
+          <input
+            id="player-name"
+            type="text"
+            minlength="2"
+            maxlength="20"
+            required
+            placeholder="Ex.: BesouroVeloz"
+            autocomplete="off"
+          />
+
+          <label>Escolha seu personagem</label>
+          <div id="character-grid" class="character-grid"></div>
+
+          <div id="menu-error" class="error-banner hidden"></div>
+
+          <button id="btn-enter" type="submit" class="btn-primary">
+            Entrar no Jardim
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-top-left">
+        <div class="pill">
+          <span id="hud-region">Clareira das Raízes</span>
+        </div>
+        <div class="pill">
+          Jogadores: <strong id="hud-players-count">1</strong> · Pontos: <strong id="hud-score">0</strong>
+        </div>
+        <div id="hud-connection" class="pill status-ok">Conectado</div>
+      </div>
+
+      <aside class="hud-tasks">
+        <h2>Missões do Jardim</h2>
+        <ul id="task-list"></ul>
+      </aside>
+
+      <div id="interact-prompt" class="interact-prompt hidden">
+        Pressione <kbd>E</kbd> para interagir
+      </div>
+
+      <div id="dialogue-box" class="dialogue-box hidden">
+        <div class="dialogue-header">
+          <strong id="dialogue-npc-name"></strong>
+          <button id="dialogue-close" type="button" aria-label="Fechar diálogo">×</button>
+        </div>
+        <p id="dialogue-text"></p>
+      </div>
+
+      <div id="toast-container" class="toast-container"></div>
+
+      <div class="controls-hint">
+        <kbd>WASD</kbd> Mover · <kbd>Shift</kbd> Correr · <kbd>Mouse</kbd> Girar câmera · <kbd>E</kbd> Interagir/Coletar
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

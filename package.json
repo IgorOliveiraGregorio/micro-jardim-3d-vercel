@@ -1,0 +1,23 @@
+{
+  "name": "micro-jardim-3d",
+  "version": "1.0.0",
+  "description": "Jogo 3D multiplayer de exploração em um jardim em escala de inseto (Three.js + Socket.io)",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "socket.io": "^4.8.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}
